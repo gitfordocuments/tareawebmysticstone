@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mystic Stone</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- el nav -->
+  <header class="header">
+    <nav class="navbar">
+      <div class="nav-container">
+        <h1 class="nav-logo">Magia en tus manos</h1>
+
+
+        <ul class="nav-menu">
+          <li class="nav-item"> <a href="#inicio" class="nav-link">Inicio</a></li>
+          <li class="nav-item"> <a href="#productos" class="nav-link">Productos</a></li>
+          <li class="nav-item"> <a href="#acerca" class="nav-link">Acerca de</a></li>
+          <li class="nav-item"> <a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+
+        <!-- Menu hamburguesa -->
+        <div class="nav-hamburguesa">
+          <span class="hamburguesa-bar"></span>
+          <span class="hamburguesa-bar"></span>
+          <span class="hamburguesa-bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    
+
+  </header>
+
+  <!-- hero -->
+  <section id="inicio" class="hero">
+    <div class="hero-container">
+      <h2 class="hero-title">Descubre el poder que reside en ti</h2>
+      <p class="hero-subtitle">Una verdadera muestra de energía interior</p>
+      <a href="#productos" class="btn btn-primary">Hazte brillar</a>
+    </div>
+  </section>
+  <!-- carrusel de prueva si funciiona-->
+  <section class="carrusel">
+  <div class="slider-box" id="sliderBox">
+    <div class="carrusel-slide">
+      <img src="./img/collar.jpg" alt="Collar" class="carrusel-image">
+      <div class="carrusel-move">Collar de plata elegante, para que brilles al caminar</div>
+    </div>
+    <div class="carrusel-slide">
+      <img src="./img/joyeria.jpg" alt="Joyería" class="carrusel-image">
+      <div class="carrusel-move">Colección de joyería exclusiva para personas unicas </div>
+    </div>
+    <div class="carrusel-slide">
+      <img src="./img/prueva.avif" alt="Prueba" class="carrusel-image">
+      <div class="carrusel-move">Brilla con tu estilo único, no dejes que tu brillo se apage</div>
+    </div>
+  </div>
+</section>
+
+
+
+  <!--productos-->
+  <section id="productos" class="productos">
+    <div class="container">
+      <h2 class="section-title">Nuestros productos mágicos</h2>
+      <p class="section-subtitle">Elige tu piedra ritual espiritual</p>
+
+      <!-- Filtros -->
+      <div class="categorias">
+        <button class="categoria-btn active" data-categoria="todos">Todos</button>
+        <button class="categoria-btn" data-categoria="Baño de oro">Baño de oro</button>
+        <button class="categoria-btn" data-categoria="Plata">Plata</button>
+        <button class="categoria-btn" data-categoria="Amuletos">Amuletos</button>
+      </div>
+
+      <!-- Grid de productos -->
+      <div class="productos-grid" id="productos-grid">
+        <!-- tarjetas insertadas con JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- aceca de -->
+  <section id="acerca" class="acerca">
+    <div class="container">
+      <h2 class="section-title">Sobre nuestra magia</h2>
+      <div class="acerca-content">
+        <div class="acerca-text">
+          <p>En Mystic Stone creemos en el poder de la naturaleza: piedras energéticas, rituales ancestrales y amuletos que protegen y fortalecen el espíritu. </p>
+          <br>
+          <p>Cada artículo está pensado para ayudarte a conectar con tu energía interior y transformar tu entorno en un espacio de armonía.</p>
+        </div>
+
+        <div class="acerca-imagen">
+          <img src="./img/logo.PNG" alt="piedras mágicas" class="img-responsive">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- contacto -->
+    <section id="contacto" class="contacto">
+        <div class="container">
+            <h2 class="section-title">¿Qué energía llevarás hoy?</h2>
+            <p>Dime que nesecitas</p>
+            <form class="contacto-form" id="contacto-form">
+            
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label for="anillo">Categoría de Anillo</label>
+                <select id="anillo" name="anillo" class="form-input" required>
+                <option value="" disabled selected>Selecciona una categoría</option>
+                <option value="Amor">Anillo para fortaleser el amor</option>
+                <option value="Poder">Anillo poderoso para personas poderosas</option>
+                <option value="Tranquilidad">Para esos momentos de paz</option>
+                <option value="Dinero">Para que el dimero fluya sin obtaculos</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="mensaje">Mensaje</label>
+                <textarea name="mensaje" id="mensaje" class="form-textarea" rows="5" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-secondary">Enviar mensaje</button>
+            </form>
+        </div>
+    </section>
+
+
+  <!--  footer  -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">&copy; 2025 Mystic Stone. Todos los derechos reservados</p>
+    </div>
+  </footer>
+  
+  <!-- Script carrusel  si funciona-->
+  <script>
+  const slider = document.getElementById("sliderBox");
+  const slides = document.querySelectorAll(".carrusel-slide");
+  let index = 0;
+
+  function nextSlide() {
+    index = (index + 1) % slides.length;
+    slider.style.transform = `translateX(-${index * 100}%)`;
+  }
+
+  setInterval(nextSlide, 4000); // cambia cada 4s
+</script>
+
+
+  <script src="./script.js"></script>
+</body>
+</html>
